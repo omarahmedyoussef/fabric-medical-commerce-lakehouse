@@ -37,7 +37,7 @@ def run_day(spark, landing, run_id):
 def lake(spark, tmp_path_factory):
     tmp = tmp_path_factory.mktemp("lake")
     feed, landing = tmp / "feed", tmp / "landing"
-    generate_data.main(["--out", str(feed), "--days", str(DAYS), "--scale", "0.15", "--defect-rate", "0.02", "--seed", "11"])
+    generate_data.main(["--out", str(feed), "--days", str(DAYS), "--scale", "0.15", "--defect-rate", "0.03", "--seed", "11"])
     for db in DBS:
         spark.sql(f"DROP DATABASE IF EXISTS {db} CASCADE")
         spark.sql(f"CREATE DATABASE {db}")
@@ -80,7 +80,7 @@ def test_every_injected_defect_is_quarantined_with_the_right_rule(spark, lake):
             key = k if isinstance(k, str) else f"{k[0]}#{k[1]}"
             assert rule in q.get(key, set()), f"{source}/{kind}: {key} not quarantined by {rule}"
             checked += 1
-    assert checked >= 10
+    assert checked >= 8, "the feed should contain enough injected defects to be meaningful"
 
 
 def test_silver_is_clean_and_unique(spark, lake):

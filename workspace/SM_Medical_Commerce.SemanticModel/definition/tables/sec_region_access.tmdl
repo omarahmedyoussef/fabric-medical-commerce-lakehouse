@@ -1,0 +1,22 @@
+table sec_region_access
+	lineageTag: 3f92043d-2263-51ed-b301-f2e5f8671a6a
+	isHidden
+
+	column user_email
+		dataType: string
+		lineageTag: e1c3ea12-5cfb-5c31-8fe7-589cccecec37
+		summarizeBy: none
+		sourceColumn: user_email
+
+	column region
+		dataType: string
+		lineageTag: 79d0b837-fca6-5197-8a1a-0b20bc0be0f5
+		summarizeBy: none
+		sourceColumn: region
+
+	partition sec_region_access = entity
+		mode: directLake
+		source
+			entityName: sec_region_access
+			schemaName: dbo
+			expressionSource: DatabaseQuery

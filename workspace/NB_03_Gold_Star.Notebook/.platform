@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_03_Gold_Star",
+    "description": "Dimensions and incremental facts for Direct Lake"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f0349901-6f5a-4fac-bfc7-e71e68cf0bd6"
+  }
+}

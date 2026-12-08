@@ -1,0 +1,221 @@
+table fact_sales
+	lineageTag: c14e4044-5ccf-557d-bb44-852f0373d360
+
+	measure 'Net Sales (SAR)' = CALCULATE(SUM(fact_sales[net_amount_sar]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: e4ae3135-d763-5cdc-b26f-fd06588d6b98
+
+	measure 'Gross Sales (SAR)' = CALCULATE(SUM(fact_sales[gross_amount_sar]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: e6bee483-cf12-5bc1-8736-52ae44e2ecf1
+
+	measure 'Discounts (SAR)' = CALCULATE(SUM(fact_sales[discount_sar]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 71d69b94-b7f4-53aa-aa83-32bece87f6e3
+
+	measure Orders = CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: beb2b4fe-06ef-5a0d-89e4-bc313dfcd666
+
+	measure Units = CALCULATE(SUM(fact_sales[quantity]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 076efc9f-9294-5840-95ba-0ac53c5f8789
+
+	measure 'Average Order Value (SAR)' = DIVIDE([Net Sales (SAR)], [Orders])
+		formatString: #,0.00
+		displayFolder: Sales
+		lineageTag: 75e4a278-98b4-58f8-8c34-c1155d29f690
+
+	measure 'Cancellation Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[is_cancelled] = TRUE()), DISTINCTCOUNT(fact_sales[order_id]))
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 2692aeee-a66c-545b-b1d6-f808a3bfc4fb
+
+	measure 'Return Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[is_returned] = TRUE()), [Orders])
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 18ec4f23-223d-5d15-bf19-65bc3de0d4f4
+
+	measure 'Rx Share of Sales' = DIVIDE(CALCULATE([Net Sales (SAR)], dim_product[is_rx] = TRUE()), [Net Sales (SAR)])
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: b4602ca7-f5ac-5d60-937b-141ed824c070
+
+	measure 'Cold-Chain Sales (SAR)' = CALCULATE([Net Sales (SAR)], dim_product[is_cold_chain] = TRUE())
+		formatString: #,0
+		displayFolder: Mix
+		lineageTag: 3fae610e-e68f-577f-adf7-9a84cdeca409
+
+	measure 'Active Customers' = CALCULATE(DISTINCTCOUNT(fact_sales[customer_id]), fact_sales[is_cancelled] = FALSE())
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 94857c67-9842-56cc-955c-adb19e02040e
+
+	measure 'Repeat Customer Rate' = DIVIDE(COUNTROWS(FILTER(VALUES(fact_sales[customer_id]), [Orders] > 1)), [Active Customers])
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 1d6e41e6-1ba8-5c62-92bd-e423896a0ff0
+
+	measure 'Net Sales LY (SAR)' = CALCULATE([Net Sales (SAR)], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: d123a586-63b9-51cd-acbe-214db17ab759
+
+	measure 'Net Sales YoY %' = DIVIDE([Net Sales (SAR)] - [Net Sales LY (SAR)], [Net Sales LY (SAR)])
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: c7a62eaf-13fc-5060-87a0-bf0937b3113b
+
+	measure 'Net Sales MTD (SAR)' = TOTALMTD([Net Sales (SAR)], dim_date[date])
+		formatString: #,0
+		displayFolder: Time intelligence
+		lineageTag: 29e8a8fc-7f35-5a48-9eb4-82952cdcde18
+
+	column order_id
+		dataType: string
+		lineageTag: faf10daa-904e-55da-ab8e-150fe2fa2ee5
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column line_no
+		dataType: int64
+		lineageTag: 0662c11c-b576-5c68-bfa2-62670f4e0c75
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 88bd6207-f3ce-56c0-b198-5c66926e2dc7
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column order_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 95da9822-7866-590d-bd4a-018c66cbc4dc
+		summarizeBy: none
+		sourceColumn: order_ts
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 73044995-48e8-524f-ad0a-79bb6c947a00
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: fd0a6391-66e2-51a8-a6b6-126b3ee1d2f0
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: f0d99f6f-85e5-5624-a6a1-d8574d3bcc4f
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_sk
+		dataType: int64
+		isHidden
+		lineageTag: 43534ac5-7802-50bb-8188-a5376e8d825b
+		summarizeBy: none
+		sourceColumn: product_sk
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: 940e0237-461c-5abc-b147-19c9c96e17d3
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column city
+		dataType: string
+		lineageTag: f732d7fe-eb7c-5b4f-a125-3d25a372663e
+		summarizeBy: none
+		sourceColumn: city
+
+	column channel
+		dataType: string
+		lineageTag: 10450f82-c5ba-53e5-b93f-05adc5fea2c6
+		summarizeBy: none
+		sourceColumn: channel
+
+	column payment_method
+		dataType: string
+		lineageTag: f535181b-3099-54e0-8a58-05182473a834
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column coupon_code
+		dataType: string
+		lineageTag: 7dce75f5-07cc-50bd-a0f4-b9f4462efa41
+		summarizeBy: none
+		sourceColumn: coupon_code
+
+	column status
+		dataType: string
+		lineageTag: 8f88641b-4dbe-5a7b-9556-413b994636af
+		summarizeBy: none
+		sourceColumn: status
+
+	column quantity
+		dataType: int64
+		lineageTag: 3ddfb69c-7668-5115-be3e-b19f809ac568
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price_sar
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: fdaabe76-a0ea-5f45-bfba-144db7b4fabb
+		summarizeBy: none
+		sourceColumn: unit_price_sar
+
+	column discount_sar
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 7a05d8fb-f23c-5915-a367-97b1e1eee5a9
+		summarizeBy: none
+		sourceColumn: discount_sar
+
+	column gross_amount_sar
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: fde265c9-d469-5afa-bc3a-b03895aa2287
+		summarizeBy: none
+		sourceColumn: gross_amount_sar
+
+	column net_amount_sar
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 3746b8cf-a9e6-5026-bac5-821baa5469ef
+		summarizeBy: none
+		sourceColumn: net_amount_sar
+
+	column is_cancelled
+		dataType: boolean
+		lineageTag: dae0b40f-51e2-5a41-ace0-a735c41f3ff7
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+	column is_returned
+		dataType: boolean
+		lineageTag: c989df8f-3ece-5305-b7b1-c337deed0cdb
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery

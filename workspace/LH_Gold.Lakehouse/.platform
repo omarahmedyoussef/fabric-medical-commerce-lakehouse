@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_Gold",
+    "description": "Star schema served to Power BI through Direct Lake"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3d9fbb12-6fd8-4b1d-8000-0adf0260258c"
+  }
+}

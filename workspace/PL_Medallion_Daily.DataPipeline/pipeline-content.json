@@ -1,0 +1,209 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Get Sources",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "c5f056c9-416e-460d-9eed-6ec7d934b9ee",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "ctl_db": {
+              "value": "LH_Bronze",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Bronze Ingest",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Get Sources",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@json(activity('Get Sources').output.result.exitValue)",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 6,
+          "activities": [
+            {
+              "name": "Ingest Source",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.02:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 120,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "872c7077-26b1-4db5-8f6b-c13eb6f72ee6",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "source_name": {
+                    "value": {
+                      "value": "@item().source_name",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Silver Conform",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Bronze Ingest",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@json(activity('Get Sources').output.result.exitValue)",
+            "type": "Expression"
+          },
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "Conform Source",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.02:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 120,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "8a4af0d7-52b4-4483-b6ca-d150348c1d9e",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "source_name": {
+                    "value": {
+                      "value": "@item().source_name",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "run_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Gold Star Schema",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Silver Conform",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "f0349901-6f5a-4fac-bfc7-e71e68cf0bd6",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Weekly Maintenance",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Gold Star Schema",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(dayOfWeek(utcNow()), 5)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Optimize and Vacuum",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.04:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 120,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "78652142-9b06-4ad3-9e93-4cf34d1806c0",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {}
+              }
+            }
+          ],
+          "ifFalseActivities": []
+        }
+      }
+    ],
+    "annotations": [
+      "medallion",
+      "metadata-driven"
+    ]
+  }
+}

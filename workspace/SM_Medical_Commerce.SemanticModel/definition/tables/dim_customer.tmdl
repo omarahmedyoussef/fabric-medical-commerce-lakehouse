@@ -1,0 +1,79 @@
+table dim_customer
+	lineageTag: a27b5796-d662-5745-90fe-c2c169b3cf42
+
+	column customer_sk
+		dataType: int64
+		isHidden
+		lineageTag: ae7e0af8-6384-5d5f-91df-bd7a7560bcfb
+		summarizeBy: none
+		sourceColumn: customer_sk
+
+	column customer_id
+		dataType: string
+		lineageTag: ca5daf70-4c37-588c-b31c-f442ababd985
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column full_name
+		dataType: string
+		lineageTag: b7796edf-94c5-50bb-8e5e-aa377af40a96
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column gender
+		dataType: string
+		lineageTag: 5a41420b-6010-5abf-81d3-e2ba973a8ca1
+		summarizeBy: none
+		sourceColumn: gender
+
+	column city
+		dataType: string
+		lineageTag: 35d386ae-4b5d-575a-a63f-5b0db873bddb
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 7d00ad09-193e-5bf9-884b-a1c02a8f55dc
+		summarizeBy: none
+		sourceColumn: region
+
+	column segment
+		dataType: string
+		lineageTag: 15330019-d741-551a-9d27-18ed992e0180
+		summarizeBy: none
+		sourceColumn: segment
+
+	column signup_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 9c3a99ad-6fc6-5dc0-94ac-5846f574919f
+		summarizeBy: none
+		sourceColumn: signup_date
+
+	column valid_from
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 11ed7499-4674-51a9-be1d-441e30695cd0
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 6f8a366e-2891-5aa0-aa97-010defbd7cf6
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column is_current
+		dataType: boolean
+		lineageTag: 7b24ccbf-da0d-5620-b47e-b9ea2c883b87
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: DatabaseQuery

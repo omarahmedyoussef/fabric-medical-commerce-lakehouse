@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Framework",
+    "description": "Shared medallion functions (%run by every layer)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0c03082-f908-4993-bcf4-9d08c5623c9c"
+  }
+}

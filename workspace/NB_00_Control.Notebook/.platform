@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_00_Control",
+    "description": "Source registry: seeds ctl_sources and returns sources to the pipeline"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c5f056c9-416e-460d-9eed-6ec7d934b9ee"
+  }
+}

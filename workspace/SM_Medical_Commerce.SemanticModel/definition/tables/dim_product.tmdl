@@ -1,0 +1,79 @@
+table dim_product
+	lineageTag: f2e7e0b8-3ec9-56f5-af50-caa7cecfb835
+
+	column product_sk
+		dataType: int64
+		isHidden
+		lineageTag: 106191e0-9eb8-54b7-b77e-d410bf1ab494
+		summarizeBy: none
+		sourceColumn: product_sk
+
+	column product_id
+		dataType: string
+		lineageTag: 3bb07e53-4edb-5fd4-a1ac-0b322b8db60a
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 99c99b5d-8aea-58d1-84db-d5a4e37b1d29
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: d234b567-195a-5338-991e-92d6e22e390c
+		summarizeBy: none
+		sourceColumn: category
+
+	column brand
+		dataType: string
+		lineageTag: e2bf888f-8edd-5861-b095-149b83392cb9
+		summarizeBy: none
+		sourceColumn: brand
+
+	column is_rx
+		dataType: boolean
+		lineageTag: d0902c48-1781-5627-847f-6cc94d6e0d49
+		summarizeBy: none
+		sourceColumn: is_rx
+
+	column is_cold_chain
+		dataType: boolean
+		lineageTag: 9f0871a0-6502-5729-9695-5fa1e24c6c31
+		summarizeBy: none
+		sourceColumn: is_cold_chain
+
+	column unit_price_sar
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: a1207f07-58e9-5619-adfc-a29a72603028
+		summarizeBy: none
+		sourceColumn: unit_price_sar
+
+	column valid_from
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 2dc12456-6be3-5df8-b809-119642f7e9ad
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 8410b0e0-d59c-5e4a-b861-5e36affc1ef3
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column is_current
+		dataType: boolean
+		lineageTag: 23f51f09-739e-5b62-a556-41cdda0c046b
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: dbo
+			expressionSource: DatabaseQuery

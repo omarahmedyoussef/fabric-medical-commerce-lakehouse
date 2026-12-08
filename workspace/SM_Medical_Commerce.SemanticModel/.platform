@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_Medical_Commerce",
+    "description": "Direct Lake model over LH_Gold: sales, delivery SLA and customer KPIs with dynamic RLS by region"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fbd56a87-550e-4899-a78e-85a0df9d400f"
+  }
+}

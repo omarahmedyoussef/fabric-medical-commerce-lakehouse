@@ -1,0 +1,28 @@
+name: Deploy to Fabric
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target workspace
+        type: choice
+        options: [DEV, PROD]
+        default: DEV
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install fabric-cicd azure-identity
+      - name: Publish items with fabric-cicd
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          FABRIC_WORKSPACE_ID: ${{ vars.FABRIC_WORKSPACE_ID }}
+        run: python deploy/deploy.py --environment ${{ inputs.environment }}

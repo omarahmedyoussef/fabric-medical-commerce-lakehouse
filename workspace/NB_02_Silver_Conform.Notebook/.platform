@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_02_Silver_Conform",
+    "description": "Schema, DQ, quarantine, dedupe, SCD1/SCD2 merge for one source"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8a4af0d7-52b4-4483-b6ca-d150348c1d9e"
+  }
+}

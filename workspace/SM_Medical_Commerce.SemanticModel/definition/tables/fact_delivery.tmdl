@@ -1,0 +1,119 @@
+table fact_delivery
+	lineageTag: 8b7774b8-3cd1-5491-938f-e6bb451441f0
+
+	measure Deliveries = COUNTROWS(fact_delivery)
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: c8782d4e-1fc8-569b-b3a1-d0ecf3959271
+
+	measure 'On-Time Delivery %' = DIVIDE(CALCULATE(COUNTROWS(fact_delivery), fact_delivery[is_on_time] = TRUE()), [Deliveries])
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: c7bdf6ea-4e4d-5859-9ed9-a97f8798c7e6
+
+	measure 'Avg Delivery Minutes' = AVERAGE(fact_delivery[delivery_minutes])
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: d275618e-7c52-5609-93ab-b6b3424dd866
+
+	measure 'Cold-Chain On-Time %' = CALCULATE([On-Time Delivery %], fact_delivery[temp_controlled] = TRUE())
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: a0de7190-9869-5a31-8d9f-305a27cdaa44
+
+	measure 'Late Deliveries' = CALCULATE(COUNTROWS(fact_delivery), fact_delivery[is_on_time] = FALSE())
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 3607b571-c873-52cc-8de9-24e1862cf28d
+
+	column order_id
+		dataType: string
+		lineageTag: a6ef5e13-4501-55ea-9666-5b1ea298783b
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column delivery_date_key
+		dataType: int64
+		isHidden
+		lineageTag: bfa9565d-1282-5c74-b094-d36d81f1d7ea
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: f8097d1f-12ce-5d32-b21e-e0891bd69efd
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column courier_id
+		dataType: string
+		isHidden
+		lineageTag: c523d59d-08e2-51c8-b7d6-a365383d093b
+		summarizeBy: none
+		sourceColumn: courier_id
+
+	column city
+		dataType: string
+		lineageTag: 8cec8f71-6109-5f68-b656-23974d5102ca
+		summarizeBy: none
+		sourceColumn: city
+
+	column order_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 2427bdc4-7df6-5507-bf95-59d3d5a0f189
+		summarizeBy: none
+		sourceColumn: order_ts
+
+	column dispatched_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: a2b8bb59-d44a-5c1a-83e9-a9991ce50058
+		summarizeBy: none
+		sourceColumn: dispatched_ts
+
+	column promised_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 0714c399-2adb-5c0d-a1fd-760ef48d67f8
+		summarizeBy: none
+		sourceColumn: promised_ts
+
+	column delivered_ts
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: a3858ccf-6ffb-5a37-8ce9-25c58756ed16
+		summarizeBy: none
+		sourceColumn: delivered_ts
+
+	column status
+		dataType: string
+		lineageTag: c772f0cf-decf-5b09-9b3b-f3803c175ac5
+		summarizeBy: none
+		sourceColumn: status
+
+	column temp_controlled
+		dataType: boolean
+		lineageTag: 728ec358-5998-5d7d-8b6b-d3f8509793e3
+		summarizeBy: none
+		sourceColumn: temp_controlled
+
+	column delivery_minutes
+		dataType: int64
+		lineageTag: 22be0a27-a263-5933-aa84-b32781ff1ca9
+		summarizeBy: none
+		sourceColumn: delivery_minutes
+
+	column is_on_time
+		dataType: boolean
+		lineageTag: d2d026a1-545c-5dfe-abfe-817d257e0a30
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+	partition fact_delivery = entity
+		mode: directLake
+		source
+			entityName: fact_delivery
+			schemaName: dbo
+			expressionSource: DatabaseQuery

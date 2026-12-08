@@ -1,0 +1,15 @@
+# fabric-cicd environment parameters (https://microsoft.github.io/fabric-cicd/)
+# Logical IDs and the 00000000-... workspace placeholder are rewritten by fabric-cicd automatically.
+# The Direct Lake model needs the SQL analytics endpoint of LH_Gold in each workspace:
+# LH_Gold > SQL analytics endpoint > Settings > copy "SQL connection string" and the endpoint ID.
+find_replace:
+  - find_value: "#{GOLD_SQL_ENDPOINT}#"
+    replace_value:
+      DEV: "<dev-endpoint>.datawarehouse.fabric.microsoft.com"
+      PROD: "<prod-endpoint>.datawarehouse.fabric.microsoft.com"
+    item_type: "SemanticModel"
+  - find_value: "#{GOLD_SQL_ENDPOINT_ID}#"
+    replace_value:
+      DEV: "<dev-sql-endpoint-id>"
+      PROD: "<prod-sql-endpoint-id>"
+    item_type: "SemanticModel"

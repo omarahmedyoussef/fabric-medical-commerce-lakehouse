@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_04_Maintenance",
+    "description": "Weekly OPTIMIZE VORDER and VACUUM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "78652142-9b06-4ad3-9e93-4cf34d1806c0"
+  }
+}

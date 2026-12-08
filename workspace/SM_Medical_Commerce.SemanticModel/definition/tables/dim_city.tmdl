@@ -1,0 +1,21 @@
+table dim_city
+	lineageTag: ff428d62-d211-5953-9970-d52408fbb885
+
+	column city
+		dataType: string
+		lineageTag: c789f9fd-3e1c-561c-90b1-3de2e9d98374
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 65982ee6-0aa7-5dc6-8537-b9055c335238
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_city = entity
+		mode: directLake
+		source
+			entityName: dim_city
+			schemaName: dbo
+			expressionSource: DatabaseQuery

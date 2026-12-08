@@ -1,0 +1,39 @@
+table dim_vendor
+	lineageTag: 39c65b5f-ec6e-5b77-8a2d-408d64720509
+
+	column vendor_id
+		dataType: string
+		lineageTag: 5e4160b5-7440-59fd-8a91-750c98304e35
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column vendor_name
+		dataType: string
+		lineageTag: e39a7608-0da6-5c6c-8f14-0fa4d30f66ef
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column city
+		dataType: string
+		lineageTag: 593a12aa-7652-5914-9b92-f4a13fc3e7c5
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: 38ce98c4-7ca6-5047-9541-7fcaf769531c
+		summarizeBy: none
+		sourceColumn: region
+
+	column is_24h
+		dataType: boolean
+		lineageTag: 8ecfd21b-7309-5b05-b985-b9c6bdeb7ce4
+		summarizeBy: none
+		sourceColumn: is_24h
+
+	partition dim_vendor = entity
+		mode: directLake
+		source
+			entityName: dim_vendor
+			schemaName: dbo
+			expressionSource: DatabaseQuery

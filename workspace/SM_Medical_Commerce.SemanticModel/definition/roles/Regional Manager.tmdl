@@ -1,0 +1,6 @@
+role 'Regional Manager'
+	modelPermission: read
+
+	tablePermission dim_city = [region] IN CALCULATETABLE(VALUES(sec_region_access[region]), sec_region_access[user_email] = USERPRINCIPALNAME())
+
+	tablePermission dim_vendor = [region] IN CALCULATETABLE(VALUES(sec_region_access[region]), sec_region_access[user_email] = USERPRINCIPALNAME())

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Medallion_Daily",
+    "description": "Daily metadata-driven run: control -> bronze (parallel) -> silver (FK order) -> gold -> weekly maintenance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d7cf3c8a-f14b-4b12-a3ab-68e8c9da93eb"
+  }
+}

@@ -1,0 +1,6 @@
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("#{GOLD_SQL_ENDPOINT}#", "#{GOLD_SQL_ENDPOINT_ID}#")
+		in
+		    database
+	lineageTag: 17c0a604-c147-5cb2-bfa2-1f739c2d5412

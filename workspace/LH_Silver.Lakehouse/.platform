@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "LH_Silver",
+    "description": "Validated, de-duplicated, historised tables and the DQ quarantine"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dd45bcde-46f5-4e35-82af-e8fdaf413c39"
+  }
+}
